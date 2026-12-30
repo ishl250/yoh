@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand palette extracted from Murambi Youth Opportunity Network (MYON) logo */
+  --color-navy: #0a2b4c;
+  --color-navy-dark: #061b31;
+  --color-navy-light: #123e6b;
+  --color-forest: #0b4d26;
+  --color-brand-green: #1b7a3d;
+  --color-brand-green-dark: #0b4d26;
+  --color-brand-green-hover: #156632;
+  --color-brand-green-bright: #4ade80;
+  --color-royal: #0d62a8;
+  --color-amber-accent: #e88f14;
+
+  --color-canvas: #f4f7f5;
+  --color-ink: #1f2937;
+  --color-muted: #5b6b7a;
+  --color-line: #dde5e0;
+  --color-danger: #dc2626;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "/",
+  "name": "Youth Opportunities Hub — DYEOTHS",
+  "short_name": "DYEOTHS",
+  "description": "District Youth Employment, Opportunities & Talent Management System for Musanze District and Murambi Youth Opportunity Network.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0A2B4C",
+  "background_color": "#F4F7F5",
+  "categories": ["education", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Opportunities",
+      "short_name": "Jobs",
+      "url": "/opportunities"
+    },
+    {
+      "name": "Advertising",
+      "short_name": "Ads",
+      "url": "/advertise"
+    },
+    {
+      "name": "CV Builder",
+      "short_name": "CV",
+      "url": "/cv-builder"
+    }
+  ]
+}

@@ -1,0 +1,1533 @@
+# PROJECT: YOUTH OPPORTUNITIES HUB — DYEOTHS
+
+## 1. PROJECT OVERVIEW
+
+Develop a complete, modern, secure, responsive, scalable, production-ready web application named **Youth Opportunities Hub (DYEOTHS)**.
+
+Full name: District Youth Employment, Opportunities & Talent Management System.
+
+The platform will connect:
+- Young people and graduates.
+- Employers and private companies.
+- NGOs and development partners.
+- Universities, schools and TVET institutions.
+- Government institutions.
+- Training institutions.
+- Mentors and professional networks.
+- Entrepreneurship and business support organizations.
+
+The primary objective is to create a centralized digital ecosystem where young people can discover opportunities, develop professional profiles, create CVs, apply for opportunities, access training, receive mentorship and connect with employers.
+
+The system must initially support **Murambi Youth Opportunity Network**, with the architecture designed to accommodate multiple sectors and districts in Rwanda and potentially other countries in the future.
+
+Do not build this as a static website or simple dashboard demonstration. Build a functional, interconnected application with real frontend interactions, backend APIs, database integration, authentication, authorization and administrative workflows.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+## Frontend
+- React.js with Vite.
+- TypeScript.
+- Tailwind CSS.
+- Shadcn/UI.
+- React Router DOM.
+- TanStack Query.
+- React Hook Form.
+- Zod validation.
+- Recharts for analytics.
+- Lucide React icons.
+- Framer Motion for subtle animations.
+- Axios for API communication.
+
+## Backend
+- Node.js.
+- Express.js.
+- MongoDB Atlas.
+- Mongoose ODM.
+- JWT authentication.
+- Secure HTTP-only refresh cookies.
+- Bcrypt password hashing.
+- Multer for file uploads.
+- Cloudinary for image and document storage where appropriate.
+- PDF generation for CVs and reports.
+- Nodemailer for email notifications.
+
+## Development and deployment
+- Git and GitHub.
+- Vercel for frontend deployment.
+- Render for backend deployment.
+- MongoDB Atlas for database hosting.
+- Environment variables for all credentials and secrets.
+
+Use a modular architecture that supports future expansion.
+
+---
+
+# 3. DESIGN SYSTEM AND BRAND IDENTITY
+
+Create a premium, modern, professional and youth-friendly interface.
+
+## Color palette
+
+| Color | Hex | Usage |
+|---|---|---|
+| Dark Navy | #0A2A5E | Primary branding, sidebar, headings |
+| Bright Green | #22C55E | Primary actions, success indicators |
+| White | #FFFFFF | Cards and backgrounds |
+| Light Grey | #F4F6F8 | Page backgrounds |
+| Dark Text | #1F2937 | Main text |
+| Secondary Grey | #64748B | Supporting text |
+| Border Grey | #E2E8F0 | Borders and dividers |
+| Alert Red | #EF4444 | Deadlines and errors |
+
+## Design requirements
+
+- Clean and professional layouts.
+- Consistent spacing and typography.
+- Modern sans-serif fonts.
+- Rounded cards and buttons.
+- Soft, subtle shadows.
+- Responsive navigation.
+- Accessible forms and buttons.
+- Professional charts and statistics.
+- Consistent loading and empty states.
+- Light theme as the default.
+- No unnecessary gradients, neon effects or excessive animations.
+
+## Photography
+
+Use authentic, professional photographs representing Rwandan youth, education, employment, entrepreneurship and professional development.
+
+The homepage hero should feature a high-quality photograph representing Rwanda, with green hills and young professionals.
+
+Do not use artificial-looking AI-generated people or generic placeholder imagery.
+
+---
+
+# 4. SYSTEM ARCHITECTURE AND ADMINISTRATIVE HIERARCHY
+
+Build a centralized multi-district, multi-sector management architecture.
+
+The administrative structure must follow:
+
+DISTRICT SUPER ADMIN
+    |
+    |--- District Management
+    |
+    |--- Sector A
+    |       |--- Sector Administrator
+    |       |--- Youth Members
+    |       |--- Opportunities
+    |       |--- Applications
+    |
+    |--- Sector B
+    |       |--- Sector Administrator
+    |       |--- Youth Members
+    |       |--- Opportunities
+    |       |--- Applications
+    |
+    |--- Sector C
+            |--- Sector Administrator
+            |--- Youth Members
+            |--- Opportunities
+            |--- Applications
+
+The architecture must support multiple districts, each containing multiple sectors.
+
+## A. District Super Admin
+
+The District Super Admin has complete authority over their assigned district.
+
+Responsibilities:
+
+1. Manage district information.
+2. Create, edit, activate and deactivate sectors.
+3. Create Sector Administrator accounts.
+4. Assign administrators to sectors.
+5. Assign granular permissions.
+6. Manage and monitor members.
+7. Monitor opportunities and applications.
+8. Review employer requests.
+9. Review partnership requests.
+10. Review advertisement requests.
+11. Manage training programmes.
+12. Manage mentorship programmes.
+13. Manage district-wide announcements.
+14. Manage website content.
+15. Generate district-wide reports.
+16. Monitor administrative activities.
+17. Configure system settings.
+18. Manage district branding.
+19. View sector performance comparisons.
+20. Suspend or reactivate users where authorized.
+
+Only authorized District Super Admins can create or assign Sector Administrators.
+
+Do not allow public registration as an administrator.
+
+## B. Sector Administrator
+
+A Sector Administrator can only access the sector or sectors explicitly assigned to them.
+
+Responsibilities depend on the permissions granted by the District Super Admin.
+
+Possible permissions:
+
+- View sector dashboard.
+- Manage sector members.
+- Approve member information where required.
+- Publish sector opportunities.
+- Manage applications.
+- Review CVs.
+- Manage sector training.
+- Manage mentorship activities.
+- View sector reports.
+- Export authorized information.
+
+A Sector Administrator must never access another sector's private information unless explicitly authorized.
+
+## C. Member / Youth
+
+Members must be able to register through the public website.
+
+Members can:
+
+- Create professional profiles.
+- Upload profile photographs.
+- Enter educational backgrounds.
+- Add professional experiences.
+- Add skills and certifications.
+- Create multiple CVs.
+- Create cover letters.
+- Download CVs as PDF.
+- Browse opportunities.
+- Search and filter opportunities.
+- Apply for opportunities.
+- Upload supporting documents.
+- Track application progress.
+- Register for training.
+- Access mentorship opportunities.
+- Receive notifications.
+- Manage account settings.
+
+## D. Employer / Partner
+
+Employers and partners must initially interact through public request forms without creating accounts.
+
+The platform must allow administrators to review, approve, reject or request additional information.
+
+An approved organization may optionally receive a verified organization account through an administrator-controlled invitation process.
+
+---
+
+# 5. PUBLIC WEBSITE PAGES
+
+Build the following interconnected public pages.
+
+## 5.1 Homepage
+
+Navigation:
+
+Logo: Youth Opportunities Hub — DYEOTHS
+
+Menu:
+- Home
+- About
+- Opportunities
+- CV Builder
+- Training
+- Mentorship
+- More
+
+More dropdown:
+- Entrepreneurship
+- Request Employees
+- Become a Partner
+- Advertise With Us
+- Contact
+
+Right navigation:
+- Login
+- Join Now
+
+### Hero section
+
+Headline:
+
+"Empowering Youth Through Opportunities"
+
+Description:
+
+"Discover jobs, internships, scholarships, training, mentorship and career development opportunities across our district."
+
+Buttons:
+- Join as Member
+- Create Your CV
+- Explore Opportunities
+
+Display a high-quality Rwandan youth photograph.
+
+### Statistics
+
+Display the following sample demonstration figures:
+
+- 12,680+ Registered Youth.
+- 2,340+ Opportunities.
+- 15 Sectors.
+- 86+ Trainings.
+- 32+ Partners.
+
+IMPORTANT: Statistics must eventually come from real database aggregation. Mark demonstration data appropriately until actual records exist.
+
+### Additional homepage sections
+
+1. Featured Opportunities.
+2. Browse Opportunities by Category.
+3. Explore Career Development.
+4. Training Programmes.
+5. Mentorship Programmes.
+6. Why Join Youth Opportunities Hub?
+7. Partner Organizations.
+8. Success Stories.
+9. Latest Announcements.
+10. Call to Action.
+11. Professional footer.
+
+---
+
+# 6. OPPORTUNITIES MANAGEMENT
+
+Create a complete opportunities discovery and management system.
+
+## Opportunity categories
+
+- Jobs.
+- Internships.
+- Scholarships.
+- Professional Training.
+- Fellowships.
+- Volunteering.
+- Entrepreneurship.
+- Business Grants.
+- Competitions.
+- Career Events.
+
+## Opportunities page
+
+Title: Opportunities
+
+Search:
+"Search by title, organization or keyword."
+
+Filters:
+- Category.
+- District.
+- Sector.
+- Education Level.
+- Qualification.
+- Experience.
+- Location.
+- Employment Type.
+- Deadline.
+- Organization.
+
+Tabs:
+- All.
+- Jobs.
+- Internships.
+- Scholarships.
+- Trainings.
+
+Each opportunity card must display:
+
+- Opportunity title.
+- Organization name.
+- Opportunity category.
+- Location.
+- Sector.
+- Education requirements.
+- Deadline.
+- Publication date.
+- Application status.
+- View Details button.
+- Apply Now button.
+
+Example:
+
+ICT Officer  
+Rwanda Tech Solutions  
+Musanze District  
+Deadline: January 20, 2027.
+
+## Opportunity details
+
+Each opportunity must have its own detail page.
+
+Include:
+- Description.
+- Responsibilities.
+- Requirements.
+- Qualifications.
+- Benefits.
+- Application instructions.
+- Organization information.
+- Deadline.
+- Related opportunities.
+
+## Application workflow
+
+1. Member opens an opportunity.
+2. Member clicks Apply Now.
+3. System checks authentication.
+4. Member selects an existing CV or creates one.
+5. Member uploads required documents.
+6. Member writes an optional application message.
+7. Member submits the application.
+8. System records the application.
+9. Member receives confirmation.
+10. Member tracks application progress.
+
+Application statuses:
+
+- Submitted.
+- Under Review.
+- Shortlisted.
+- Interview.
+- Accepted.
+- Rejected.
+- Withdrawn.
+
+Prevent duplicate applications for the same opportunity unless the administrator explicitly permits resubmission.
+
+---
+
+# 7. PROFESSIONAL CV BUILDER
+
+Build an interactive CV creation platform.
+
+Page title:
+
+"CV Builder — Create a Professional CV in Minutes."
+
+## CV creation steps
+
+1. Personal Information.
+2. Professional Summary.
+3. Education.
+4. Work Experience.
+5. Skills.
+6. Certifications.
+7. Languages.
+8. Projects.
+9. References.
+10. Final Review.
+
+## Personal information
+
+Fields:
+- Full Name.
+- Professional Title.
+- Phone.
+- Email.
+- Location.
+- Profile Photograph.
+- LinkedIn.
+- Portfolio.
+- GitHub.
+- Professional Website.
+
+## Education
+
+Allow multiple education records.
+
+Fields:
+- Institution.
+- Qualification.
+- Field of Study.
+- Start Year.
+- End Year.
+- Description.
+
+## Work experience
+
+Allow multiple experiences.
+
+Fields:
+- Organization.
+- Position.
+- Employment Type.
+- Start Date.
+- End Date.
+- Responsibilities.
+- Achievements.
+
+## Skills
+
+Allow members to add multiple skills with optional proficiency levels.
+
+## Live CV preview
+
+Create a split-screen interface:
+
+LEFT:
+CV editing form.
+
+RIGHT:
+Live CV preview.
+
+The preview must update automatically when users modify information.
+
+## CV templates
+
+Provide at least four professional templates:
+
+1. Modern Professional.
+2. Minimalist.
+3. Academic.
+4. Technical / IT.
+
+Allow:
+- Template selection.
+- Preview.
+- Save.
+- Edit.
+- Duplicate.
+- Delete.
+- Download PDF.
+
+CVs must be stored in MongoDB and associated with the authenticated member.
+
+Provide professional formatting and ensure PDF exports preserve the selected template.
+
+---
+
+# 8. COVER LETTER BUILDER
+
+Create a dedicated cover letter generation and editing workspace.
+
+Features:
+
+- Select an existing CV.
+- Enter recipient information.
+- Enter organization name.
+- Enter job title.
+- Describe the opportunity.
+- Write a professional cover letter.
+- Edit the generated or manually written content.
+- Save multiple cover letters.
+- Download PDF.
+- Associate cover letters with applications.
+
+Provide professional cover letter templates.
+
+Do not generate false qualifications or experience.
+
+---
+
+# 9. MEMBER DASHBOARD
+
+Create a modern dashboard with a responsive dark navy sidebar.
+
+Sidebar:
+
+1. Dashboard.
+2. My Profile.
+3. CV Builder.
+4. My CVs.
+5. Cover Letters.
+6. Opportunities.
+7. My Applications.
+8. Trainings.
+9. Mentorship.
+10. Notifications.
+11. Settings.
+12. Logout.
+
+Header:
+
+"Welcome back, Emmanuel!"
+
+Subtitle:
+
+"Build your career, apply for opportunities and grow your skills."
+
+Dashboard cards:
+
+- Profile Completion: 75%.
+- My CVs: 2.
+- Applications: 5.
+- Active Trainings: 1.
+
+### Dashboard content
+
+1. Profile completion progress.
+2. Recommended opportunities.
+3. Recent applications.
+4. Upcoming training sessions.
+5. Mentorship recommendations.
+6. Recent notifications.
+7. Quick actions.
+
+Quick actions:
+
+- Update Profile.
+- Create New CV.
+- Write Cover Letter.
+- Find Opportunities.
+
+Use the authenticated user's actual name and database records rather than hardcoded Emmanuel.
+
+---
+
+# 10. SECTOR ADMINISTRATOR DASHBOARD
+
+Example:
+
+Murambi Sector Dashboard.
+
+Sidebar:
+
+- Dashboard.
+- Members.
+- Opportunities.
+- Applications.
+- Employer Requests.
+- CV Reviews.
+- Trainings.
+- Mentorship.
+- Announcements.
+- Reports.
+- Settings.
+
+Dashboard statistics:
+
+- 1,254 Members.
+- 42 Opportunities.
+- 18 Applications.
+- 6 Trainings.
+
+These must be dynamically calculated from database records.
+
+### Charts
+
+Members by education level:
+
+- Secondary: 32%.
+- TVET: 17%.
+- Diploma: 18%.
+- Bachelor's: 25%.
+- Master's+: 8%.
+
+Additional charts:
+- Members by age group.
+- Members by gender, where voluntarily provided and appropriate.
+- Employment status.
+- Applications by category.
+- Opportunities by month.
+- Training participation.
+
+### Recent activities
+
+Display:
+- New member registrations.
+- Opportunity publications.
+- Applications.
+- Training registrations.
+- Administrative actions.
+
+All information must be restricted to assigned sectors and permissions.
+
+---
+
+# 11. DISTRICT SUPER ADMIN DASHBOARD
+
+Example:
+
+Musanze District — District Dashboard.
+
+This is the central administrative control panel.
+
+Sidebar:
+
+1. Dashboard.
+2. District Information.
+3. Sectors.
+4. Sector Administrators.
+5. Permissions & Roles.
+6. Members.
+7. Opportunities.
+8. Applications.
+9. Employer Requests.
+10. Partnership Requests.
+11. Partners.
+12. Advertisements.
+13. Trainings.
+14. Mentorship.
+15. Reports & Analytics.
+16. Website Management.
+17. Notifications.
+18. Audit Logs.
+19. System Settings.
+
+### Dashboard statistics
+
+- 12,680 Members.
+- 15 Sectors.
+- 62 Sector Administrators.
+- 2,340 Opportunities.
+
+### Analytics
+
+Build interactive charts for:
+
+- Members by sector.
+- Members by education level.
+- Employment status.
+- Applications by sector.
+- Opportunities by category.
+- Training participation.
+- Sector performance.
+- Monthly registration trends.
+
+### Pending requests
+
+Create management cards for:
+
+- Employer Requests.
+- Partnership Requests.
+- Advertisement Requests.
+
+Each card must open the corresponding management page.
+
+---
+
+# 12. SECTOR AND DISTRICT MANAGEMENT
+
+The District Super Admin must have a complete sector management module.
+
+## Sector management
+
+Features:
+
+- Create sector.
+- Edit sector.
+- View sector details.
+- Assign administrators.
+- Configure sector permissions.
+- Activate sector.
+- Deactivate sector.
+- View sector statistics.
+- View sector members.
+- View sector activities.
+
+Initial sample sectors:
+
+- Murambi.
+- Muhoza.
+- Cyuve.
+- Kinigi.
+- Busogo.
+
+These are demonstration records and must be configurable.
+
+## Sector Administrator management
+
+Features:
+
+- Create administrator account.
+- Assign administrator to sector.
+- Update administrator information.
+- Configure permissions.
+- Activate/deactivate administrator.
+- Reset administrator access.
+- View administrator activities.
+
+Support assigning multiple administrators to one sector and multiple sectors to one administrator when authorized.
+
+---
+
+# 13. REQUEST EMPLOYEES PAGE
+
+Create a public page titled:
+
+"Request Employees"
+
+Description:
+
+"Connect your organization with qualified, talented and motivated young professionals."
+
+Form fields:
+
+- Contact Person Name.
+- Organization Name.
+- Organization Type.
+- Phone Number.
+- Email Address.
+- Job Title.
+- Number of Employees Needed.
+- Required Qualifications.
+- Required Skills.
+- Job Description.
+- Employment Type.
+- Location.
+- Application Deadline.
+
+Button:
+
+Submit Request.
+
+### How It Works
+
+1. Fill in the request form.
+2. Our team reviews your request.
+3. Approved opportunities are published.
+4. Qualified youth apply.
+
+### Backend workflow
+
+- Save request in MongoDB.
+- Generate request reference number.
+- Notify authorized administrators.
+- Allow review and verification.
+- Approve, reject or request additional information.
+- Convert approved requests into opportunities.
+- Keep an audit trail.
+
+Employers must not need accounts to submit initial requests.
+
+---
+
+# 14. BECOME A PARTNER PAGE
+
+Title:
+
+"Become a Partner"
+
+Description:
+
+"Partner with us to empower youth through employment, education and professional development."
+
+Form:
+
+- Organization Name.
+- Contact Person.
+- Organization Type.
+- Website.
+- Email Address.
+- Phone Number.
+- Partnership Category.
+- Message.
+- Supporting Document Upload.
+
+Partnership categories:
+
+- NGO Partner.
+- Private Company.
+- Training Institution.
+- Government Institution.
+- Development Partner.
+- University / School.
+- Community Organization.
+
+Button:
+
+Submit Partnership Request.
+
+### Workflow
+
+- Submit request.
+- Save request.
+- Generate reference number.
+- Notify district administrators.
+- Review documents.
+- Approve, reject or request clarification.
+- Add approved organizations to the partner directory.
+- Record administrative decisions.
+
+---
+
+# 15. ADVERTISE WITH US PAGE
+
+Title:
+
+"Advertise With Us"
+
+Description:
+
+"Reach ambitious young professionals, students and graduates through our opportunities network."
+
+Form fields:
+
+- Advertiser Name.
+- Organization.
+- Email.
+- Phone.
+- Advertisement Category.
+- Advertisement Title.
+- Description.
+- Advertisement Image.
+- Start Date.
+- End Date.
+
+Advertisement categories:
+
+- Job Advertisement.
+- Training Advertisement.
+- Event Advertisement.
+- Business Advertisement.
+- Service Advertisement.
+- Educational Advertisement.
+
+Button:
+
+Submit Advertisement Request.
+
+### Advertisement workflow
+
+- Submit advertisement request.
+- Validate uploaded image.
+- Store request.
+- Notify administrator.
+- Review and approve.
+- Configure publication period.
+- Publish approved advertisement.
+- Automatically deactivate expired advertisements.
+
+---
+
+# 16. TRAINING MANAGEMENT
+
+Create a dedicated training management module.
+
+Training categories:
+
+- Digital Skills.
+- Software Development.
+- Entrepreneurship.
+- Business Management.
+- Leadership.
+- Communication.
+- Financial Literacy.
+- Professional Development.
+
+Features:
+
+- Create training programmes.
+- Edit training information.
+- Publish training.
+- Manage registration.
+- Set participant limits.
+- Manage schedules.
+- Track attendance.
+- Track completion.
+- Issue certificates where configured.
+- Generate training reports.
+
+Members must be able to register and track their training participation.
+
+---
+
+# 17. MENTORSHIP MANAGEMENT
+
+Build a mentorship management module.
+
+Features:
+
+- Mentor profiles.
+- Mentor expertise.
+- Mentorship categories.
+- Member mentorship requests.
+- Mentor approval.
+- Mentor assignment.
+- Session scheduling.
+- Session history.
+- Mentorship progress tracking.
+- Feedback and reviews.
+
+Mentorship categories:
+
+- Career Guidance.
+- Technology.
+- Entrepreneurship.
+- Leadership.
+- Education.
+- Business Development.
+
+Protect private mentor and member communication.
+
+---
+
+# 18. NOTIFICATION SYSTEM
+
+Build a centralized notification system.
+
+Notification types:
+
+- Account registration.
+- Profile updates.
+- Application submission.
+- Application status changes.
+- Opportunity publication.
+- Application deadlines.
+- Training registration.
+- Mentorship updates.
+- Administrative announcements.
+
+Channels:
+
+- In-app notifications.
+- Email notifications.
+
+Features:
+
+- Read/unread status.
+- Notification history.
+- Mark as read.
+- Mark all as read.
+- Notification preferences.
+
+---
+
+# 19. ROLE-BASED ACCESS CONTROL
+
+Implement secure RBAC with granular permissions.
+
+Primary roles:
+
+1. MEMBER.
+2. SECTOR_ADMIN.
+3. DISTRICT_SUPER_ADMIN.
+4. ORGANIZATION_USER (optional, invitation-based).
+
+Example permissions:
+
+| Permission | Member | Sector Admin | Super Admin |
+|---|---|---|---|
+| Manage personal profile | Yes | Yes | Yes |
+| Create CV | Yes | Yes | Yes |
+| Apply for opportunities | Yes | Yes | Yes |
+| Manage sector members | No | Assigned sectors | All district sectors |
+| Publish opportunities | No | If authorized | Yes |
+| Manage sector training | No | If authorized | Yes |
+| Create sectors | No | No | Yes |
+| Create administrators | No | No | Yes |
+| Assign permissions | No | No | Yes |
+| View district reports | No | No | Yes |
+| Manage system settings | No | No | Yes |
+
+IMPORTANT:
+
+Never rely on frontend role checks alone.
+
+Enforce authorization on the backend using middleware.
+
+Check both role and resource ownership or assigned sector scope.
+
+---
+
+# 20. AUTHENTICATION AND ACCOUNT MANAGEMENT
+
+Implement:
+
+- Member registration.
+- Login.
+- Logout.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Refresh tokens.
+- Secure session handling.
+- Profile management.
+- Account activation.
+- Account suspension.
+
+Public registration must only create MEMBER accounts.
+
+Never allow users to choose privileged roles during public registration.
+
+Administrative accounts must be created or invited by authorized administrators.
+
+Use:
+- Password hashing with bcrypt.
+- Short-lived access tokens.
+- Secure HTTP-only refresh cookies.
+- Token rotation.
+- Rate limiting.
+- Input validation.
+- Protection against brute-force login attempts.
+
+---
+
+# 21. DATABASE DESIGN
+
+Use MongoDB with properly structured Mongoose models.
+
+Create the following collections:
+
+1. Users.
+2. Districts.
+3. Sectors.
+4. Roles.
+5. Permissions.
+6. AdministratorAssignments.
+7. MemberProfiles.
+8. Opportunities.
+9. Applications.
+10. CVs.
+11. CoverLetters.
+12. EmployerRequests.
+13. PartnershipRequests.
+14. AdvertisementRequests.
+15. Advertisements.
+16. Partners.
+17. Trainings.
+18. TrainingRegistrations.
+19. Mentors.
+20. MentorshipRequests.
+21. MentorshipSessions.
+22. Notifications.
+23. Announcements.
+24. AuditLogs.
+25. WebsiteSettings.
+
+## Important database relationships
+
+- A district contains multiple sectors.
+- A sector belongs to one district.
+- A user belongs to a district and may be associated with a sector.
+- An administrator can have assignments to multiple sectors.
+- A member can create multiple CVs.
+- A member can submit multiple applications.
+- An opportunity belongs to a district and can optionally target specific sectors.
+- An application belongs to one member and one opportunity.
+- A training programme can target multiple sectors.
+- An approved employer request can generate an opportunity.
+- An approved partnership request can generate a partner record.
+
+Implement proper indexing, timestamps, validation and referential integrity checks.
+
+---
+
+# 22. BACKEND API STRUCTURE
+
+Use versioned REST APIs.
+
+Base URL:
+
+/api/v1
+
+Suggested modules:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/profiles
+/api/v1/districts
+/api/v1/sectors
+/api/v1/roles
+/api/v1/permissions
+/api/v1/administrators
+/api/v1/opportunities
+/api/v1/applications
+/api/v1/cvs
+/api/v1/cover-letters
+/api/v1/employer-requests
+/api/v1/partnership-requests
+/api/v1/advertisement-requests
+/api/v1/advertisements
+/api/v1/partners
+/api/v1/trainings
+/api/v1/training-registrations
+/api/v1/mentorship
+/api/v1/notifications
+/api/v1/announcements
+/api/v1/reports
+/api/v1/audit-logs
+/api/v1/settings
+
+Implement standard CRUD operations where appropriate.
+
+Use:
+- Controllers.
+- Services.
+- Models.
+- Routes.
+- Middleware.
+- Validators.
+- Utilities.
+
+Use consistent API response structures and meaningful HTTP status codes.
+
+Implement centralized error handling.
+
+---
+
+# 23. PROJECT FOLDER STRUCTURE
+
+Use a clean monorepo structure:
+
+dyeoths/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       │   ├── common/
+│       │   ├── layout/
+│       │   ├── forms/
+│       │   ├── charts/
+│       │   └── dashboard/
+│       ├── pages/
+│       │   ├── public/
+│       │   ├── auth/
+│       │   ├── member/
+│       │   ├── sector-admin/
+│       │   └── district-admin/
+│       ├── features/
+│       ├── hooks/
+│       ├── services/
+│       ├── context/
+│       ├── routes/
+│       ├── types/
+│       ├── utils/
+│       └── App.tsx
+│
+├── server/
+│   └── src/
+│       ├── config/
+│       ├── models/
+│       ├── controllers/
+│       ├── services/
+│       ├── routes/
+│       ├── middleware/
+│       ├── validators/
+│       ├── utils/
+│       ├── jobs/
+│       └── server.ts
+│
+├── docs/
+│   ├── architecture.md
+│   ├── database.md
+│   ├── api.md
+│   ├── permissions.md
+│   └── deployment.md
+│
+├── .gitignore
+├── README.md
+└── package.json
+
+---
+
+# 24. SECURITY AND DATA PROTECTION
+
+Implement production-grade security.
+
+Requirements:
+
+- Role-based authorization.
+- Sector-level access isolation.
+- District-level data isolation.
+- Secure password storage.
+- JWT security.
+- Request rate limiting.
+- CORS configuration.
+- Helmet security headers.
+- Input sanitization.
+- File type validation.
+- File size limits.
+- Secure upload handling.
+- Protection against NoSQL injection.
+- Protection against XSS.
+- Protection against CSRF where applicable.
+- Secure error responses.
+- Audit logging.
+- Data backup strategy.
+- Privacy-aware personal data handling.
+
+Members must only access their own private profiles, CVs and applications.
+
+Sector administrators must only access authorized sector information.
+
+District Super Admins must only access districts assigned to them.
+
+Never expose sensitive data in API responses or frontend code.
+
+---
+
+# 25. REPORTS AND ANALYTICS
+
+Create a comprehensive reporting module.
+
+Reports must include:
+
+- Registered youth.
+- Youth by sector.
+- Youth by education level.
+- Youth by age group.
+- Employment status.
+- Opportunities published.
+- Applications submitted.
+- Successful placements.
+- Training participation.
+- Mentorship participation.
+- Employer requests.
+- Partnership requests.
+- Advertisement performance.
+
+Allow authorized administrators to:
+
+- Filter by date.
+- Filter by district.
+- Filter by sector.
+- View charts.
+- Export PDF.
+- Export Excel.
+- Print reports.
+
+All analytics must use real database information.
+
+---
+
+# 26. RESPONSIVENESS AND ACCESSIBILITY
+
+The platform must work correctly on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android smartphones.
+- iPhones.
+
+Requirements:
+
+- Mobile navigation menu.
+- Responsive dashboards.
+- Responsive data tables.
+- Mobile-friendly forms.
+- Accessible labels.
+- Keyboard navigation.
+- Visible focus states.
+- Appropriate contrast.
+- Meaningful loading indicators.
+- Responsive charts.
+
+Target WCAG 2.1 AA accessibility standards.
+
+---
+
+# 27. INITIAL DEMONSTRATION DATA
+
+Configure the initial environment with:
+
+District: Musanze District.
+
+Initial sectors:
+- Murambi.
+- Muhoza.
+- Cyuve.
+- Kinigi.
+- Busogo.
+
+Example member:
+- Name: Uwingabire Emmanuel.
+- Professional title: IT Support Specialist.
+- Education: TVET / Software Development.
+- Location: Musanze, Rwanda.
+
+Example opportunity:
+- Title: ICT Officer.
+- Organization: Rwanda Tech Solutions.
+- Location: Musanze District.
+- Deadline: January 20, 2027.
+
+Create realistic demonstration records for:
+- Members.
+- Opportunities.
+- Applications.
+- Training programmes.
+- Partners.
+- Sector administrators.
+
+Use seed scripts.
+
+Clearly separate demonstration records from production records.
+
+Never hardcode demonstration credentials or statistics into production functionality.
+
+---
+
+# 28. WEBSITE MANAGEMENT CMS
+
+Give District Super Admins control over public website content.
+
+Allow administrators to manage:
+
+- Homepage hero text.
+- Homepage images.
+- Statistics.
+- About page.
+- Opportunities.
+- Featured programmes.
+- Training content.
+- Mentorship content.
+- Partner logos.
+- Announcements.
+- Success stories.
+- Contact details.
+- Footer information.
+- SEO metadata.
+
+Provide a preview before publishing changes.
+
+---
+
+# 29. TESTING REQUIREMENTS
+
+Implement:
+
+- Backend unit tests.
+- API integration tests.
+- Authentication tests.
+- Authorization tests.
+- Sector isolation tests.
+- District isolation tests.
+- Form validation tests.
+- Application workflow tests.
+- CV generation tests.
+- File upload tests.
+- Frontend component tests.
+- End-to-end tests for critical workflows.
+
+Test that:
+1. Members cannot access administrative dashboards.
+2. Sector administrators cannot access unauthorized sectors.
+3. Public users cannot create administrator accounts.
+4. District Super Admins can create sectors.
+5. Administrators can assign permissions.
+6. Employer requests can be submitted without accounts.
+7. Approved employer requests can become opportunities.
+8. Members can create CVs and apply.
+9. Applications are properly tracked.
+10. Expired advertisements are automatically deactivated.
+
+---
+
+# 30. DEVELOPMENT AND DELIVERY PHASES
+
+Develop the system incrementally.
+
+### Phase 1 — Foundation
+- Project setup.
+- Database connection.
+- Authentication.
+- User models.
+- District and sector models.
+- RBAC.
+- Basic public website.
+
+### Phase 2 — Member Platform
+- Registration.
+- Login.
+- Member dashboard.
+- Profile management.
+- CV builder.
+- PDF export.
+- Cover letter builder.
+
+### Phase 3 — Opportunities
+- Opportunity management.
+- Search and filters.
+- Opportunity details.
+- Application submission.
+- Application tracking.
+
+### Phase 4 — Administration
+- District Super Admin dashboard.
+- Sector management.
+- Sector Administrator management.
+- Permissions.
+- Member management.
+- Administrative audit logs.
+
+### Phase 5 — Organizational Services
+- Employer requests.
+- Partnership requests.
+- Advertisement requests.
+- Partner directory.
+- Approval workflows.
+
+### Phase 6 — Career Development
+- Training management.
+- Mentorship management.
+- Notifications.
+- Announcements.
+
+### Phase 7 — Analytics
+- District reports.
+- Sector reports.
+- Charts.
+- PDF and Excel exports.
+
+### Phase 8 — Production
+- Testing.
+- Security audit.
+- Performance optimization.
+- SEO.
+- Deployment.
+- Documentation.
+
+---
+
+# 31. FINAL ACCEPTANCE CRITERIA
+
+The project is only considered complete when:
+
+1. All public pages are implemented.
+2. All dashboards are functional.
+3. Authentication works.
+4. Role-based access works.
+5. Sector and district isolation works.
+6. Members can register and manage profiles.
+7. CV creation and PDF downloads work.
+8. Cover letters can be created and saved.
+9. Opportunities can be published and discovered.
+10. Applications can be submitted and tracked.
+11. Sector administrators can manage authorized sectors.
+12. District Super Admins can create sectors and administrators.
+13. Granular permissions work.
+14. Employer requests work without accounts.
+15. Partnership requests work without accounts.
+16. Advertisement requests work without accounts.
+17. Approval workflows work.
+18. Training and mentorship modules work.
+19. Reports use real database records.
+20. The interface works across mobile and desktop.
+21. APIs are documented.
+22. Database models are properly structured.
+23. Security requirements are implemented.
+24. The application can be deployed successfully.
+
+## FINAL INSTRUCTION TO THE DEVELOPMENT AGENT
+
+Act as a senior full-stack software architect, UI/UX designer, backend engineer, database architect and security engineer.
+
+Do not merely generate a visual prototype.
+
+Build a complete, modular, scalable and functional MERN application.
+
+Prioritize clean architecture, reusable components, maintainability, security, performance and user experience.
+
+Do not use Lorem Ipsum, dead buttons, fake form submissions, disconnected pages or nonfunctional dashboard elements.
+
+Every button must perform its intended action. Every form must validate and submit correctly. Every dashboard must display the appropriate information for its authenticated user. All administrative operations must be backed by secure backend APIs and MongoDB.
+
+Use realistic Rwandan context, professional content and consistent branding.
+
+Where a feature requires external configuration, clearly document the required environment variables and setup instructions.
+
+Do not skip backend functionality simply because the frontend is already implemented.
+
+Develop each phase, test it, fix errors and proceed to the next phase.
+
+**The final result must be a professional, production-ready District Youth Employment, Opportunities & Talent Management System that can initially serve Murambi Youth Opportunity Network and scale to additional sectors and districts without redesigning its core architecture.**

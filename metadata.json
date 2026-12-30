@@ -1,0 +1,6 @@
+{
+  "name": "Youth Opportunities Hub — DYEOTHS",
+  "description": "District Youth Employment, Opportunities & Talent Management System connecting youth in Musanze District with jobs, internships, scholarships, CV tools, training, and mentorship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
