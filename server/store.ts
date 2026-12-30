@@ -3,8 +3,31 @@ import path from 'node:path';
 import type { DatabaseSchema, PermissionKey } from './types.js';
 import { hashPassword, makeId } from './security.js';
 
-const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
-const DB_FILE = path.join(DATA_DIR, 'dyeoths_db.json');
+const SEED_DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
+const SEED_DB_FILE = path.join(SEED_DATA_DIR, 'dyeoths_db.json');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL ? '/tmp' : SEED_DATA_DIR;
+const DB_FILE = IS_VERCEL ? path.join('/tmp', 'dyeoths_db.json') : SEED_DB_FILE;
+
+export const DEMO_EMAILS = {
+  districtAdmin: 'demo.admin@dyeoths.rw',
+  sectorMurambi: 'murambi.admin@dyeoths.rw',
+  sectorMuhoza: 'muhoza.admin@dyeoths.rw',
+  memberEmmanuel: 'emmanuel.u@example.rw',
+  memberSolange: 'solange.n@example.rw',
+} as const;
+
+export function isDemoModeEnabled(): boolean {
+  return process.env.DEMO_MODE !== 'false';
+}
+
+export function getDemoPasswords() {
+  return {
+    districtAdmin: process.env.DEMO_ADMIN_PASSWORD?.trim() || 'Admin@Demo2026!',
+    sectorAdmin: process.env.DEMO_SECTOR_PASSWORD?.trim() || 'Sector@Demo2026!',
+    member: process.env.DEMO_MEMBER_PASSWORD?.trim() || 'Member@Demo2026!',
+  };
+}
 
 export const ALL_PERMISSIONS: Array<{
   key: PermissionKey;
@@ -130,6 +153,26 @@ function createInitialSeed(): DatabaseSchema {
         emailVerified: true,
         createdAt: '2026-01-10T09:00:00.000Z',
       },
+      ...(isDemoModeEnabled()
+        ? [
+            {
+              id: 'usr_demo_admin',
+              fullName: 'Dr. Alice Mukarugwiza (Demo)',
+              email: DEMO_EMAILS.districtAdmin,
+              phone: '+250 788 200 099',
+              passwordHash: hashPassword(getDemoPasswords().districtAdmin),
+              role: 'DISTRICT_SUPER_ADMIN' as const,
+              districtId,
+              assignedSectorIds: [],
+              permissions: ALL_PERMISSIONS.map((p) => p.key),
+              status: 'active' as const,
+              verified: true,
+              emailVerified: true,
+              isDemoData: true,
+              createdAt: '2026-01-10T09:05:00.000Z',
+            },
+          ]
+        : []),
       {
         id: 'usr_sec_murambi',
         fullName: 'Jean Baptiste Habimana',
@@ -159,6 +202,35 @@ function createInitialSeed(): DatabaseSchema {
         emailVerified: true,
         isDemoData: true,
         createdAt: '2026-01-15T09:00:00.000Z',
+      },
+      {
+        id: 'usr_sec_muhoza',
+        fullName: 'Claudine Uwimana',
+        email: 'muhoza.admin@dyeoths.rw',
+        phone: '+250 788 112 202',
+        passwordHash: '',
+        role: 'SECTOR_ADMIN',
+        districtId,
+        sectorId: 'sec_muhoza',
+        assignedSectorIds: ['sec_muhoza'],
+        permissions: [
+          'view_sector_dashboard',
+          'manage_sector_members',
+          'approve_members',
+          'publish_opportunities',
+          'manage_applications',
+          'review_cvs',
+          'manage_trainings',
+          'manage_mentorship',
+          'manage_announcements',
+          'review_employer_requests',
+          'view_reports',
+        ],
+        status: 'active',
+        verified: true,
+        emailVerified: true,
+        isDemoData: true,
+        createdAt: '2026-01-16T09:00:00.000Z',
       },
       {
         id: 'usr_emmanuel',
@@ -1325,29 +1397,103 @@ class DataStore {
   private data: DatabaseSchema;
 
   constructor() {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    if (fs.existsSync(DB_FILE)) {
+    try {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    } catch {
+      // Ignore directory creation errors on read-only serverless filesystems
+    }
+
+    const loadCandidate = IS_VERCEL
+      ? (fs.existsSync(DB_FILE) ? DB_FILE : fs.existsSync(SEED_DB_FILE) ? SEED_DB_FILE : null)
+      : (fs.existsSync(DB_FILE) ? DB_FILE : null);
+
+    let changed = false;
+
+    if (loadCandidate) {
       try {
-        const raw = fs.readFileSync(DB_FILE, 'utf8');
+        const raw = fs.readFileSync(loadCandidate, 'utf8');
         this.data = JSON.parse(raw) as DatabaseSchema;
-        // If env passcode is configured, ensure super admin hash matches it
-        const configuredAdminPw = process.env.ADMIN_SETUP_PASSWORD?.trim();
-        if (configuredAdminPw) {
-          const admin = this.data.users.find((u) => u.role === 'DISTRICT_SUPER_ADMIN');
-          if (admin) {
-            admin.passwordHash = hashPassword(configuredAdminPw);
-            this.data.adminClaimed = true;
-            this.persist();
-          }
+        if (IS_VERCEL && loadCandidate === SEED_DB_FILE) {
+          changed = true;
         }
       } catch {
         this.data = createInitialSeed();
-        this.persist();
+        changed = true;
       }
     } else {
       this.data = createInitialSeed();
+      changed = true;
+    }
+
+    // If env passcode is configured, ensure primary super admin hash matches it
+    const configuredAdminPw = process.env.ADMIN_SETUP_PASSWORD?.trim();
+    if (configuredAdminPw) {
+      const admin =
+        this.data.users.find((u) => u.id === 'usr_super_admin') ||
+        this.data.users.find((u) => u.role === 'DISTRICT_SUPER_ADMIN' && !u.isDemoData);
+      if (admin) {
+        admin.passwordHash = hashPassword(configuredAdminPw);
+        this.data.adminClaimed = true;
+        changed = true;
+      }
+    }
+
+    // Ensure demo accounts have scrypt-hashed login credentials when DEMO_MODE is active
+    if (this.ensureDemoCredentials()) {
+      changed = true;
+    }
+
+    if (changed) {
       this.persist();
     }
+  }
+
+  private ensureDemoCredentials(): boolean {
+    if (!isDemoModeEnabled()) return false;
+    const demoPws = getDemoPasswords();
+    const districtId = this.data.districts[0]?.id || 'dist_musanze';
+    let dirty = false;
+
+    let demoAdmin = this.data.users.find(
+      (u) => u.id === 'usr_demo_admin' || u.email.toLowerCase() === DEMO_EMAILS.districtAdmin
+    );
+    if (!demoAdmin) {
+      demoAdmin = {
+        id: 'usr_demo_admin',
+        fullName: 'Dr. Alice Mukarugwiza (Demo)',
+        email: DEMO_EMAILS.districtAdmin,
+        phone: '+250 788 200 099',
+        passwordHash: hashPassword(demoPws.districtAdmin),
+        role: 'DISTRICT_SUPER_ADMIN',
+        districtId,
+        assignedSectorIds: [],
+        permissions: ALL_PERMISSIONS.map((p) => p.key),
+        status: 'active',
+        verified: true,
+        emailVerified: true,
+        isDemoData: true,
+        createdAt: '2026-01-10T09:05:00.000Z',
+      };
+      this.data.users.push(demoAdmin);
+      dirty = true;
+    } else if (!demoAdmin.passwordHash) {
+      demoAdmin.passwordHash = hashPassword(demoPws.districtAdmin);
+      dirty = true;
+    }
+
+    for (const user of this.data.users) {
+      if (!user.isDemoData || user.passwordHash) continue;
+      if (user.role === 'DISTRICT_SUPER_ADMIN') {
+        user.passwordHash = hashPassword(demoPws.districtAdmin);
+      } else if (user.role === 'SECTOR_ADMIN') {
+        user.passwordHash = hashPassword(demoPws.sectorAdmin);
+      } else {
+        user.passwordHash = hashPassword(demoPws.member);
+      }
+      dirty = true;
+    }
+
+    return dirty;
   }
 
   get db(): DatabaseSchema {
@@ -1355,9 +1501,15 @@ class DataStore {
   }
 
   persist(): void {
-    const tmpFile = `${DB_FILE}.tmp`;
-    fs.writeFileSync(tmpFile, JSON.stringify(this.data, null, 2), 'utf8');
-    fs.renameSync(tmpFile, DB_FILE);
+    try {
+      const tmpFile = `${DB_FILE}.tmp`;
+      fs.writeFileSync(tmpFile, JSON.stringify(this.data, null, 2), 'utf8');
+      fs.renameSync(tmpFile, DB_FILE);
+    } catch (err) {
+      if (!IS_VERCEL) {
+        console.error('Failed to persist database:', err);
+      }
+    }
   }
 
   logAudit(entry: {

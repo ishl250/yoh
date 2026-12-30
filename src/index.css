@@ -41,6 +41,124 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Smooth GPU-accelerated motion primitives */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSlowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes floatGentleRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(5deg);
+  }
+}
+
+.animate-hero-in {
+  opacity: 0;
+  animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 280ms;
+}
+
+.animate-hero-kenburns {
+  animation: heroSlowZoom 18s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-cv-float-left {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-cv-float-right {
+  animation: floatGentleRight 6.8s ease-in-out infinite;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.card-lift {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 14px 28px -12px rgba(10, 43, 76, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-hero-kenburns,
+  .animate-cv-float-left,
+  .animate-cv-float-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .card-lift:hover {
+    transform: none !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
@@ -49,3 +167,4 @@
     background: #ffffff !important;
   }
 }
+

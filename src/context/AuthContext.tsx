@@ -19,6 +19,7 @@ interface AuthContextValue {
     professionalTitle?: string;
   }) => Promise<SafeUser>;
   bootstrapAdmin: (payload: { fullName?: string; email?: string; password: string }) => Promise<SafeUser>;
+  demoLogin: (role: 'MEMBER' | 'SECTOR_ADMIN' | 'DISTRICT_SUPER_ADMIN', email?: string) => Promise<SafeUser>;
   logout: () => Promise<void>;
   refreshMe: () => Promise<void>;
   hasPermission: (perm: PermissionKey) => boolean;
@@ -129,6 +130,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [refreshMe]
   );
 
+  const demoLogin = useCallback(
+    async (role: 'MEMBER' | 'SECTOR_ADMIN' | 'DISTRICT_SUPER_ADMIN', email?: string) => {
+      const res = await apiRequest<{ accessToken: string; user: SafeUser }>('/auth/demo-login', {
+        method: 'POST',
+        body: email ? { role, email } : { role },
+        skipRefresh: true,
+      });
+      setAccessToken(res.accessToken);
+      setUser(res.user);
+      await refreshMe();
+      return res.user;
+    },
+    [refreshMe]
+  );
+
   const logout = useCallback(async () => {
     try {
       await apiRequest('/auth/logout', { method: 'POST', skipRefresh: true });
@@ -163,6 +179,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         register,
         bootstrapAdmin,
+        demoLogin,
         logout,
         refreshMe,
         hasPermission,

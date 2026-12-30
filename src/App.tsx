@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { Component, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { PublicLayout } from './components/layout/PublicLayout';
@@ -77,13 +77,88 @@ function ProtectedRoute({
   return <>{children}</>;
 }
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+  return null;
+}
+
+class AppErrorBoundary extends Component<
+  { children: React.ReactNode },
+  { hasError: boolean; isChunkError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, isChunkError: false };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    const msg = error?.message || '';
+    const isChunkError = /loading chunk|dynamically imported module|failed to fetch/i.test(msg);
+    return { hasError: true, isChunkError };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-[#F4F7F5] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white border border-[#DDE5E0] rounded-2xl p-8 text-center shadow-sm">
+            <div className="w-12 h-12 mx-auto rounded-full bg-[#E8F5EC] text-[#1B7A3D] flex items-center justify-center mb-4">
+              <span className="text-xl font-extrabold" aria-hidden="true">!</span>
+            </div>
+            <h1 className="text-xl font-extrabold text-[#0A2B4C]">
+              {this.state.isChunkError ? 'A new update is available' : 'Something went wrong'}
+            </h1>
+            <p className="text-sm text-[#5B6B7A] mt-2 leading-relaxed">
+              {this.state.isChunkError
+                ? 'This page was updated since it last opened. Reload to continue with the latest version.'
+                : 'An unexpected display error occurred. Reloading the page usually resolves this right away.'}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1B7A3D] hover:bg-[#0B4D26] rounded-lg transition-colors"
+              >
+                Reload Page
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  this.setState({ hasError: false, isChunkError: false });
+                  window.location.assign('/');
+                }}
+                className="px-5 py-2.5 text-sm font-semibold text-[#0A2B4C] bg-[#F4F7F5] hover:bg-[#E8F0EC] border border-[#DDE5E0] rounded-lg transition-colors"
+              >
+                Go Home
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <ToastProvider>
-      <AuthProvider>
-        <OfflineIndicator />
-        <BrowserRouter>
-          <Routes>
+    <AppErrorBoundary>
+      <ToastProvider>
+        <AuthProvider>
+          <OfflineIndicator />
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
             {/* Public Website */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
@@ -173,9 +248,10 @@ export default function App() {
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </ToastProvider>
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
+    </AppErrorBoundary>
   );
 }

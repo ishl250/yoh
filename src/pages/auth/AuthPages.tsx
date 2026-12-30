@@ -7,13 +7,27 @@ import { apiRequest } from '../../services/api';
 import type { Sector } from '../../types';
 import { inputCls, labelCls, navyBtnCls, primaryBtnCls } from '../../components/common/UI';
 
+interface DemoAccount {
+  role: 'MEMBER' | 'SECTOR_ADMIN' | 'DISTRICT_SUPER_ADMIN';
+  label: string;
+  name: string;
+  email: string;
+  password: string;
+  scope: string;
+}
+
 export function LoginPage() {
-  const { login, bootstrapAdmin } = useAuth();
+  const { login, bootstrapAdmin, demoLogin } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [tab, setTab] = useState<'login' | 'forgot' | 'setup'>('login');
-  const [adminStatus, setAdminStatus] = useState<{ adminClaimed: boolean; adminEmailHint: string } | null>(null);
+  const [adminStatus, setAdminStatus] = useState<{
+    adminClaimed: boolean;
+    adminEmailHint: string;
+    demoModeEnabled?: boolean;
+    demoAccounts?: DemoAccount[];
+  } | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [setupName, setSetupName] = useState('Dr. Alice Mukarugwiza');
@@ -24,13 +38,51 @@ export function LoginPage() {
   const [info, setInfo] = useState('');
 
   useEffect(() => {
-    apiRequest<{ adminClaimed: boolean; adminEmailHint: string }>('/auth/status')
+    apiRequest<{
+      adminClaimed: boolean;
+      adminEmailHint: string;
+      demoModeEnabled?: boolean;
+      demoAccounts?: DemoAccount[];
+    }>('/auth/status')
       .then((res) => {
         setAdminStatus(res);
         setSetupEmail(res.adminEmailHint || 'admin@dyeoths.rw');
       })
       .catch(() => {});
   }, []);
+
+  const handleDemoLogin = async (
+    role: 'MEMBER' | 'SECTOR_ADMIN' | 'DISTRICT_SUPER_ADMIN',
+    demoEmail?: string
+  ) => {
+    setError('');
+    setLoading(true);
+    try {
+      const user = await demoLogin(role, demoEmail);
+      showToast(`Signed in to ${user.role.replaceAll('_', ' ')} workspace.`);
+      redirectForRole(user.role);
+    } catch (err: any) {
+      setError(err.message || 'Demo sign-in unavailable.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleFillDemo = (acc: DemoAccount) => {
+    setEmail(acc.email);
+    setPassword(acc.password);
+    setError('');
+    showToast(`Filled credentials for ${acc.label}.`);
+  };
+
+  const handleCopyDemo = async (acc: DemoAccount) => {
+    try {
+      await navigator.clipboard.writeText(`${acc.email} / ${acc.password}`);
+      showToast(`Copied ${acc.label} credentials.`);
+    } catch {
+      handleFillDemo(acc);
+    }
+  };
 
   const redirectForRole = (role: string) => {
     if (role === 'DISTRICT_SUPER_ADMIN') navigate('/district-admin');
@@ -140,6 +192,77 @@ export function LoginPage() {
         {info && (
           <div className="mb-4 px-3.5 py-2.5 text-sm text-[#0A2B4C] bg-[#EFF6FF] border border-[#BFDBFE] rounded-lg">
             {info}
+          </div>
+        )}
+
+        {tab === 'login' && adminStatus?.demoModeEnabled && (adminStatus.demoAccounts?.length ?? 0) > 0 && (
+          <div className="mb-5 p-3.5 bg-[#F4F7F5] border border-[#DDE5E0] rounded-xl space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B4D26]">
+                Demo Login Credentials
+              </p>
+              <span className="text-[10px] font-medium text-[#5B6B7A]">Click to sign in or fill</span>
+            </div>
+            <div className="space-y-2">
+              {adminStatus.demoAccounts!.map((acc) => {
+                const hoverCls =
+                  acc.role === 'DISTRICT_SUPER_ADMIN'
+                    ? 'hover:border-[#0A2B4C]'
+                    : acc.role === 'SECTOR_ADMIN'
+                    ? 'hover:border-[#0D62A8]'
+                    : 'hover:border-[#1B7A3D]';
+                const btnCls =
+                  acc.role === 'DISTRICT_SUPER_ADMIN'
+                    ? 'bg-[#0A2B4C] hover:bg-[#123E6B]'
+                    : acc.role === 'SECTOR_ADMIN'
+                    ? 'bg-[#0D62A8] hover:bg-[#0A4E86]'
+                    : 'bg-[#1B7A3D] hover:bg-[#0B4D26]';
+                return (
+                  <div
+                    key={acc.email}
+                    className={`p-2.5 bg-white border border-[#DDE5E0] rounded-lg transition-colors ${hoverCls}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#0A2B4C] truncate">{acc.label}</p>
+                        <p className="text-[11px] text-[#5B6B7A] truncate">{acc.name} · {acc.scope}</p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={loading}
+                        onClick={() => handleDemoLogin(acc.role, acc.email)}
+                        className={`shrink-0 px-2.5 py-1 text-[11px] font-semibold text-white rounded-md transition-colors cursor-pointer disabled:opacity-60 ${btnCls}`}
+                      >
+                        Enter
+                      </button>
+                    </div>
+                    <div className="mt-2 pt-2 border-t border-[#EEF3F0] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#1F2937]">
+                      <div className="min-w-0 break-all">
+                        <span className="text-[#0A2B4C]">{acc.email}</span>
+                        <span className="text-[#5B6B7A] mx-1">/</span>
+                        <span className="text-[#0B4D26]">{acc.password}</span>
+                      </div>
+                      <div className="flex items-center gap-2 font-sans shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleFillDemo(acc)}
+                          className="text-[11px] font-semibold text-[#0D62A8] hover:underline cursor-pointer"
+                        >
+                          Fill
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyDemo(acc)}
+                          className="text-[11px] font-semibold text-[#5B6B7A] hover:text-[#0A2B4C] cursor-pointer"
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
 

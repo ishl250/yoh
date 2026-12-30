@@ -1,7 +1,7 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
-import { store, ALL_PERMISSIONS } from '../store.js';
+import { store, ALL_PERMISSIONS, DEMO_EMAILS, getDemoPasswords, isDemoModeEnabled } from '../store.js';
 import {
   canAccessSector,
   clearRefreshCookie,
@@ -234,7 +234,48 @@ apiRouter.put('/settings', requireAuth, requireRole('DISTRICT_SUPER_ADMIN'), (re
 
 apiRouter.get('/auth/status', (_req, res) => {
   const district = store.db.districts[0];
-  const superAdmin = store.db.users.find((u) => u.role === 'DISTRICT_SUPER_ADMIN');
+  const superAdmin =
+    store.db.users.find((u) => u.id === 'usr_super_admin') ||
+    store.db.users.find((u) => u.role === 'DISTRICT_SUPER_ADMIN' && !u.isDemoData);
+  const demoModeEnabled = isDemoModeEnabled();
+  const demoPws = demoModeEnabled ? getDemoPasswords() : null;
+  const demoAccounts = demoPws
+    ? [
+        {
+          role: 'MEMBER' as const,
+          label: 'Youth Member (Murambi)',
+          name: 'Uwingabire Emmanuel',
+          email: DEMO_EMAILS.memberEmmanuel,
+          password: demoPws.member,
+          scope: 'Murambi Sector',
+        },
+        {
+          role: 'SECTOR_ADMIN' as const,
+          label: 'Sector Admin (Murambi)',
+          name: 'Jean Baptiste Habimana',
+          email: DEMO_EMAILS.sectorMurambi,
+          password: demoPws.sectorAdmin,
+          scope: 'Murambi Sector',
+        },
+        {
+          role: 'SECTOR_ADMIN' as const,
+          label: 'Sector Admin (Muhoza)',
+          name: 'Claudine Uwimana',
+          email: DEMO_EMAILS.sectorMuhoza,
+          password: demoPws.sectorAdmin,
+          scope: 'Muhoza Sector',
+        },
+        {
+          role: 'DISTRICT_SUPER_ADMIN' as const,
+          label: 'District Super Admin',
+          name: 'Dr. Alice Mukarugwiza (Demo)',
+          email: DEMO_EMAILS.districtAdmin,
+          password: demoPws.districtAdmin,
+          scope: 'Musanze District',
+        },
+      ]
+    : [];
+
   res.json({
     success: true,
     data: {
@@ -242,8 +283,64 @@ apiRouter.get('/auth/status', (_req, res) => {
       adminEmailHint: superAdmin?.email || 'admin@dyeoths.rw',
       districtName: district?.name || 'Musanze District',
       networkName: district?.networkName || 'Murambi Youth Opportunity Network',
+      demoModeEnabled,
+      demoAccounts,
     },
   });
+});
+
+// One-click real authenticated demo session (disabled when DEMO_MODE=false)
+apiRouter.post('/auth/demo-login', authLimiter, (req, res) => {
+  if (!isDemoModeEnabled()) {
+    res.status(403).json({ success: false, message: 'Demo sign-in is disabled.' });
+    return;
+  }
+  const parsed = z
+    .object({
+      role: z.enum(['MEMBER', 'SECTOR_ADMIN', 'DISTRICT_SUPER_ADMIN']),
+      email: z.string().email().optional(),
+    })
+    .safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ success: false, message: 'Invalid demo role.' });
+    return;
+  }
+  const requestedEmail = parsed.data.email?.trim().toLowerCase();
+  const preferredId =
+    parsed.data.role === 'DISTRICT_SUPER_ADMIN'
+      ? 'usr_demo_admin'
+      : parsed.data.role === 'SECTOR_ADMIN'
+      ? 'usr_sec_murambi'
+      : 'usr_emmanuel';
+  const user =
+    (requestedEmail
+      ? store.db.users.find(
+          (u) =>
+            u.email.toLowerCase() === requestedEmail &&
+            u.role === parsed.data.role &&
+            u.isDemoData &&
+            u.status === 'active'
+        )
+      : undefined) ||
+    store.db.users.find((u) => u.id === preferredId && u.status === 'active') ||
+    store.db.users.find((u) => u.role === parsed.data.role && u.isDemoData && u.status === 'active') ||
+    store.db.users.find((u) => u.role === parsed.data.role && u.status === 'active');
+
+  if (!user) {
+    res.status(404).json({ success: false, message: 'Demo account not found.' });
+    return;
+  }
+  user.lastLoginAt = new Date().toISOString();
+  store.logAudit({
+    actorId: user.id,
+    actorName: user.fullName,
+    actorRole: user.role,
+    action: 'DEMO_LOGIN',
+    resource: 'auth',
+    details: `Demo workspace opened as ${user.role} (${user.email}).`,
+  });
+  const session = issueSession(res, user);
+  res.json({ success: true, data: session });
 });
 
 // First-run one-time District Super Admin claim (locks immediately after claiming or when env passcode is set)

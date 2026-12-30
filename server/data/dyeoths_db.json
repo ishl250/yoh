@@ -104,14 +104,14 @@
       "verified": true,
       "emailVerified": true,
       "createdAt": "2026-01-10T09:00:00.000Z",
-      "lastLoginAt": "2026-12-30T09:13:58.823Z"
+      "lastLoginAt": "2026-12-30T11:18:27.545Z"
     },
     {
       "id": "usr_sec_murambi",
       "fullName": "Jean Baptiste Habimana",
       "email": "murambi.admin@dyeoths.rw",
       "phone": "+250 788 112 201",
-      "passwordHash": "",
+      "passwordHash": "7a12605c00b46b752b03f53db2c28c0e:aef8192f6a6be7f2939c70d01665a6bf9156a366bdc15cb220790a5666b2d1dd8a5b0798e8826d3070cc0afb0da25351204fee88dc09c22618aa1593abd8dca7",
       "role": "SECTOR_ADMIN",
       "districtId": "dist_musanze",
       "sectorId": "sec_murambi",
@@ -136,14 +136,47 @@
       "verified": true,
       "emailVerified": true,
       "isDemoData": true,
-      "createdAt": "2026-01-15T09:00:00.000Z"
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "lastLoginAt": "2026-12-30T11:21:58.527Z"
+    },
+    {
+      "id": "usr_sec_muhoza",
+      "fullName": "Claudine Uwimana",
+      "email": "muhoza.admin@dyeoths.rw",
+      "phone": "+250 788 112 202",
+      "passwordHash": "e655e2e37d58d9a677c3df3444457be2:1e0d228752a0bb39fc4ab4e69bcbd3a5873d95364440f4fa2f65d87a06190a5b916458a53c9d717e030f21411c9470e44caf98b5190a8740a3d444fd635f081e",
+      "role": "SECTOR_ADMIN",
+      "districtId": "dist_musanze",
+      "sectorId": "sec_muhoza",
+      "assignedSectorIds": [
+        "sec_muhoza"
+      ],
+      "permissions": [
+        "view_sector_dashboard",
+        "manage_sector_members",
+        "approve_members",
+        "publish_opportunities",
+        "manage_applications",
+        "review_cvs",
+        "manage_trainings",
+        "manage_mentorship",
+        "manage_announcements",
+        "review_employer_requests",
+        "view_reports"
+      ],
+      "status": "active",
+      "verified": true,
+      "emailVerified": true,
+      "isDemoData": true,
+      "createdAt": "2026-01-16T09:00:00.000Z",
+      "lastLoginAt": "2026-12-30T11:21:59.267Z"
     },
     {
       "id": "usr_emmanuel",
       "fullName": "Uwingabire Emmanuel",
       "email": "emmanuel.u@example.rw",
       "phone": "+250 788 456 789",
-      "passwordHash": "",
+      "passwordHash": "fd8c0b68ad4971382aef7496d7767946:c0bbf971e0989cbae1a0d74031aff238ef12e55ffb390573a8b3bb461dee66a99f41250a00d653eb8db8240de386c9df5f42846212fe9c3e646aac5b6e4341ed",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_murambi",
@@ -154,14 +187,15 @@
       "emailVerified": true,
       "avatarUrl": "/src/assets/images/avatar_emmanuel_1798620883356.jpg",
       "isDemoData": true,
-      "createdAt": "2026-02-04T10:30:00.000Z"
+      "createdAt": "2026-02-04T10:30:00.000Z",
+      "lastLoginAt": "2026-12-30T11:21:58.914Z"
     },
     {
       "id": "usr_solange",
       "fullName": "Nyirahabimana Solange",
       "email": "solange.n@example.rw",
       "phone": "+250 788 456 790",
-      "passwordHash": "",
+      "passwordHash": "3661935c03fce46655322ea82b71ef77:ed84b470f74d53e2ea52b581fd8b0425b15d32523c4fc01d54f2b6bdbc801b94b68d7b1f9bba08a164fe3e907fd2c49cf9a119637c9a3ecf6c715b832444ca82",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_muhoza",
@@ -171,14 +205,15 @@
       "verified": true,
       "emailVerified": true,
       "isDemoData": true,
-      "createdAt": "2026-02-11T10:30:00.000Z"
+      "createdAt": "2026-02-11T10:30:00.000Z",
+      "lastLoginAt": "2026-12-30T11:21:59.120Z"
     },
     {
       "id": "usr_pacifique",
       "fullName": "Nsabimana Pacifique",
       "email": "pacifique.n@example.rw",
       "phone": "+250 788 456 791",
-      "passwordHash": "",
+      "passwordHash": "7ecd4b6ba4e251f800b0bd76c194e119:d2ab8bfdc585b62834cc6adfd25b12e3fe7714af92cab934244361b541d2be3fd6efd356a3d3780ed4def1ac8b4edb636b7cce5483275e74cd52e01a7fd6be2e",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_murambi",
@@ -195,7 +230,7 @@
       "fullName": "Uwase Grace",
       "email": "grace.u@example.rw",
       "phone": "+250 788 456 792",
-      "passwordHash": "",
+      "passwordHash": "f8fe0679bc0209a6aa29f251ebf0885e:1297f0581fa4cd95500a89518a60557496be8daf96be00d959d2ef23af1c1ec3b198e8b26949fec9df08ae9b50e6c98822614e8e94acb674e6997ed11862105a",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_cyuve",
@@ -212,7 +247,7 @@
       "fullName": "Hakizimana Theogene",
       "email": "theogene.h@example.rw",
       "phone": "+250 788 456 793",
-      "passwordHash": "",
+      "passwordHash": "e82c7b98f7bf7ecd8291d480d902e9bb:e487e6d6ab07c4e03ec09b20b5f2f9f6e01168cedbfdb523f2d611fb5183c0c245285a1bf1f06cd71c7774d6721a8408431786dab1cf0edeba7d441f8f43d72a",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_kinigi",
@@ -229,7 +264,7 @@
       "fullName": "Iradukunda Diane",
       "email": "diane.i@example.rw",
       "phone": "+250 788 456 794",
-      "passwordHash": "",
+      "passwordHash": "806145b20920c71973e425c70288c04c:559531ff2c948e9ab43421534a30b48968bcbc1f2d132f5c90d34976415cef10c20748e37cbfc07e9544323190cba565f2cc01f2b5ee817950563ea3c07cd6cb",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_busogo",
@@ -246,7 +281,7 @@
       "fullName": "Mugisha Jean Claude",
       "email": "claude.m@example.rw",
       "phone": "+250 788 456 795",
-      "passwordHash": "",
+      "passwordHash": "2323bcf0d840e8c7c015609805072b9e:684c6304f204eea69d246059cd321001b6a05316ffac652d9b0e59092bb6e6a4bfe8aa3122581164fa354a39ff8020882bb1adfb8f50a91f5c860a004d3c10e5",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_murambi",
@@ -263,7 +298,7 @@
       "fullName": "Mukandayisenga Aline",
       "email": "aline.m@example.rw",
       "phone": "+250 788 456 796",
-      "passwordHash": "",
+      "passwordHash": "3d825dfdf1ca1396e44ce9df833f753c:499934865fadcb951a16cb246cf96c9b8d98331c5bf2464e9b2a10c4c777f77b8162a8982f7eab2e75c201cfa989162664f1a79aed3979c5bed2b072615882b3",
       "role": "MEMBER",
       "districtId": "dist_musanze",
       "sectorId": "sec_muhoza",
@@ -291,6 +326,36 @@
       "emailVerified": false,
       "createdAt": "2026-12-30T09:10:50.892Z",
       "lastLoginAt": "2026-12-30T09:10:50.892Z"
+    },
+    {
+      "id": "usr_demo_admin",
+      "fullName": "Dr. Alice Mukarugwiza (Demo)",
+      "email": "demo.admin@dyeoths.rw",
+      "phone": "+250 788 200 099",
+      "passwordHash": "24f115b77281f8b7a6ab8c0f4cdc5513:4ed5337ddba1606aca48459879f1c7445ab0ccc0fa8c03054644ccddae52b44bb7f3e678a155e243be709d782d46eda6b17cc5247818a62ec5da550810a3fc2e",
+      "role": "DISTRICT_SUPER_ADMIN",
+      "districtId": "dist_musanze",
+      "assignedSectorIds": [],
+      "permissions": [
+        "view_sector_dashboard",
+        "manage_sector_members",
+        "approve_members",
+        "publish_opportunities",
+        "manage_applications",
+        "review_cvs",
+        "manage_trainings",
+        "manage_mentorship",
+        "manage_announcements",
+        "review_employer_requests",
+        "view_reports",
+        "export_reports"
+      ],
+      "status": "active",
+      "verified": true,
+      "emailVerified": true,
+      "isDemoData": true,
+      "createdAt": "2026-01-10T09:05:00.000Z",
+      "lastLoginAt": "2026-12-30T11:21:58.338Z"
     }
   ],
   "profiles": [
@@ -815,6 +880,50 @@
   ],
   "applications": [
     {
+      "id": "app_demo_cyuve_1",
+      "opportunityId": "opp_ict_officer",
+      "opportunityTitle": "ICT Officer",
+      "organization": "Rwanda Tech Solutions",
+      "memberId": "usr_grace",
+      "memberName": "Uwase Grace",
+      "memberEmail": "grace.u@example.rw",
+      "sectorId": "sec_cyuve",
+      "sectorName": "Cyuve",
+      "status": "Shortlisted",
+      "note": "Matched sector digital skills training.",
+      "appliedAt": "2026-12-19T14:20:00.000Z"
+    },
+    {
+      "id": "app_demo_murambi_2",
+      "opportunityId": "opp_ict_officer",
+      "opportunityTitle": "ICT Officer",
+      "organization": "Rwanda Tech Solutions",
+      "memberId": "usr_pacifique",
+      "memberName": "Nsabimana Pacifique",
+      "memberEmail": "pacifique.n@example.rw",
+      "sectorId": "sec_murambi",
+      "sectorName": "Murambi",
+      "status": "Accepted",
+      "note": "Selected for January onboarding cohort.",
+      "appliedAt": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "id": "app_demo_muhoza_1",
+      "opportunityId": "opp_agribusiness_intern",
+      "opportunityTitle": "Agribusiness Digital Intern",
+      "organization": "Virunga Highlands Cooperative",
+      "memberId": "usr_solange",
+      "memberName": "Nyirahabimana Solange",
+      "memberEmail": "solange.n@example.rw",
+      "sectorId": "sec_muhoza",
+      "sectorName": "Muhoza",
+      "cvId": "cv_solange_1",
+      "cvTitle": "Business & Hospitality CV",
+      "status": "Interview",
+      "note": "Strong cooperative internship track record.",
+      "appliedAt": "2026-12-18T11:30:00.000Z"
+    },
+    {
       "id": "app_d8c41cd3c3cb",
       "opportunityId": "opp_ict_officer",
       "userId": "usr_bf8a5d5e488d",
@@ -1026,6 +1135,60 @@
       ],
       "createdAt": "2026-11-20T09:00:00.000Z",
       "updatedAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "id": "cv_solange_1",
+      "userId": "usr_solange",
+      "title": "Business & Hospitality CV",
+      "template": "corporate",
+      "personal": {
+        "fullName": "Nyirahabimana Solange",
+        "professionalTitle": "Business Administration Graduate",
+        "email": "solange.n@example.rw",
+        "phone": "+250 788 456 790",
+        "address": "Muhoza Sector, Musanze District",
+        "summary": "Organized business graduate experienced in customer relations, accounting spreadsheets, and cooperative administration."
+      },
+      "education": [
+        {
+          "id": "e1",
+          "institution": "INES-Ruhengeri",
+          "degree": "BSc Business Administration",
+          "field": "Finance",
+          "startDate": "2021",
+          "endDate": "2025"
+        }
+      ],
+      "experience": [
+        {
+          "id": "x1",
+          "organization": "Musanze Tourism Cooperative",
+          "role": "Operations Intern",
+          "startDate": "2024",
+          "endDate": "2025",
+          "description": "Supported guest bookings, vendor invoices, and quarterly reporting."
+        }
+      ],
+      "skills": [
+        "QuickBooks",
+        "Excel",
+        "Customer Service",
+        "Reporting"
+      ],
+      "certifications": [],
+      "projects": [],
+      "languages": [
+        {
+          "language": "Kinyarwanda",
+          "level": "Native"
+        },
+        {
+          "language": "English",
+          "level": "Fluent"
+        }
+      ],
+      "references": [],
+      "updatedAt": "2026-12-20T10:00:00.000Z"
     }
   ],
   "coverLetters": [
@@ -1044,6 +1207,16 @@
       "content": "Dear Hiring Committee,\n\nI am writing to express my strong interest in the ICT Officer position at Rwanda Tech Solutions in Musanze District. As a TVET Software Development graduate from IPRC Musanze with hands-on IT support experience, I am eager to help keep your regional operations reliable and efficient.\n\nDuring my internship at Northern Innovation Hub, I maintained over 40 workstations, diagnosed Wi-Fi and LAN connectivity issues, and guided trainees through software troubleshooting. Through structured maintenance checklists, I helped reduce weekly downtime by 35%.\n\nThank you for considering my application. I look forward to the opportunity to discuss how my practical technical skills can support Rwanda Tech Solutions.\n\nSincerely,\nUwingabire Emmanuel",
       "createdAt": "2026-12-07T14:00:00.000Z",
       "updatedAt": "2026-12-07T14:00:00.000Z"
+    },
+    {
+      "id": "cl_demo_2",
+      "userId": "usr_emmanuel",
+      "title": "BRAC Rwanda Internship Cover Letter",
+      "recipientName": "Talent Acquisition Lead",
+      "organization": "BRAC Rwanda",
+      "roleTitle": "Business Administration Intern",
+      "body": "Dear Talent Acquisition Team,\n\nI am writing to express my strong interest in the Business Administration Internship in Musanze District. My digital coordination background and community leadership with Murambi Youth Opportunity Network have equipped me with strong analytical and teamwork skills.\n\nSincerely,\nUwingabire Emmanuel",
+      "updatedAt": "2026-12-22T12:00:00.000Z"
     }
   ],
   "employerRequests": [
@@ -1106,6 +1279,23 @@
     }
   ],
   "advertisementRequests": [
+    {
+      "id": "adr_demo_2",
+      "referenceNumber": "ADV-2026-88412",
+      "advertiserName": "Beatrice Mukeshimana",
+      "organization": "Volcanoes Hospitality College",
+      "email": "admissions@vhc.rw",
+      "phone": "+250 788 551 200",
+      "category": "Educational Advertisement",
+      "title": "2027 Culinary & Tourism Intake Open",
+      "description": "Short-term practical TVET hospitality certification with paid hotel internships across Musanze.",
+      "ctaLabel": "Apply Now",
+      "ctaUrl": "/register",
+      "startDate": "2027-01-02",
+      "endDate": "2027-03-20",
+      "status": "Pending",
+      "createdAt": "2026-12-28T10:15:00.000Z"
+    },
     {
       "id": "adr_demo_1",
       "referenceNumber": "ADV-2026-77210",
@@ -1461,6 +1651,36 @@
   ],
   "notifications": [
     {
+      "id": "notif_emmanuel_demo",
+      "userId": "usr_emmanuel",
+      "type": "training",
+      "title": "Upcoming Digital Skills Cohort",
+      "message": "Your Digital Skills cohort starts soon. Review details in Trainings.",
+      "link": "/member/trainings",
+      "read": false,
+      "createdAt": "2026-12-28T08:45:00.000Z"
+    },
+    {
+      "id": "notif_sector_1",
+      "userId": "usr_sec_murambi",
+      "type": "application",
+      "title": "New Murambi Applicant",
+      "message": "Nsabimana Pacifique application status updated to Accepted.",
+      "link": "/sector-admin/applications",
+      "read": false,
+      "createdAt": "2026-12-26T15:30:00.000Z"
+    },
+    {
+      "id": "notif_admin_1",
+      "userId": "usr_super_admin",
+      "type": "request",
+      "title": "Pending Employer Request",
+      "message": "A new hiring request is ready for review in Incoming Requests.",
+      "link": "/district-admin/requests",
+      "read": false,
+      "createdAt": "2026-12-27T09:00:00.000Z"
+    },
+    {
       "id": "ntf_f776ce9587ef",
       "userId": "usr_bf8a5d5e488d",
       "type": "mentorship",
@@ -1574,6 +1794,56 @@
   ],
   "auditLogs": [
     {
+      "id": "aud_bdc74556ce34",
+      "actorId": "usr_sec_muhoza",
+      "actorName": "Claudine Uwimana",
+      "actorRole": "SECTOR_ADMIN",
+      "action": "DEMO_LOGIN",
+      "resource": "auth",
+      "details": "Demo workspace opened as SECTOR_ADMIN (muhoza.admin@dyeoths.rw).",
+      "createdAt": "2026-12-30T11:21:59.267Z"
+    },
+    {
+      "id": "aud_975f058edacd",
+      "actorId": "usr_emmanuel",
+      "actorName": "Uwingabire Emmanuel",
+      "actorRole": "MEMBER",
+      "action": "DEMO_LOGIN",
+      "resource": "auth",
+      "details": "Demo workspace opened as MEMBER (emmanuel.u@example.rw).",
+      "createdAt": "2026-12-30T11:18:32.906Z"
+    },
+    {
+      "id": "aud_7331c77765b1",
+      "actorId": "usr_super_admin",
+      "actorName": "Dr. Alice Mukarugwiza",
+      "actorRole": "DISTRICT_SUPER_ADMIN",
+      "action": "DEMO_LOGIN",
+      "resource": "auth",
+      "details": "Demo workspace opened as DISTRICT_SUPER_ADMIN (admin@dyeoths.rw).",
+      "createdAt": "2026-12-30T11:18:27.545Z"
+    },
+    {
+      "id": "aud_c6d4abbd159d",
+      "actorId": "usr_sec_murambi",
+      "actorName": "Jean Baptiste Habimana",
+      "actorRole": "SECTOR_ADMIN",
+      "action": "DEMO_LOGIN",
+      "resource": "auth",
+      "details": "Demo workspace opened as SECTOR_ADMIN (murambi.admin@dyeoths.rw).",
+      "createdAt": "2026-12-30T11:18:27.526Z"
+    },
+    {
+      "id": "aud_deff721acce4",
+      "actorId": "usr_emmanuel",
+      "actorName": "Uwingabire Emmanuel",
+      "actorRole": "MEMBER",
+      "action": "DEMO_LOGIN",
+      "resource": "auth",
+      "details": "Demo workspace opened as MEMBER (emmanuel.u@example.rw).",
+      "createdAt": "2026-12-30T11:18:27.507Z"
+    },
+    {
       "id": "aud_9b1000efd44a",
       "actorId": "usr_super_admin",
       "actorName": "Dr. Alice Mukarugwiza",
@@ -1652,5 +1922,36 @@
     "seoDescription": "Connect with jobs, internships, scholarships, training, CV tools, and mentorship across Musanze District.",
     "updatedAt": "2026-12-30T09:02:02.072Z"
   },
-  "refreshTokens": []
+  "refreshTokens": [
+    {
+      "tokenHash": "7a48f78f4660fb3ff6fbcfd94c84d8fd46460f9d40956e1a967c2d26635f0ae1",
+      "userId": "usr_super_admin",
+      "expiresAt": 1799234307545
+    },
+    {
+      "tokenHash": "c30291182cd3e1bdaf13d37bd6f6c6807562a10302f792a2399cc41afb2f22d5",
+      "userId": "usr_demo_admin",
+      "expiresAt": 1799234518339
+    },
+    {
+      "tokenHash": "512b1b7e96739a67bc8f239ac81c03101d9b6ee391d63cc5ef69bfffdf321597",
+      "userId": "usr_sec_murambi",
+      "expiresAt": 1799234518527
+    },
+    {
+      "tokenHash": "230ade7290087ce116775f6c262e8b188da91161149a58d5bc41d302438771a3",
+      "userId": "usr_emmanuel",
+      "expiresAt": 1799234518914
+    },
+    {
+      "tokenHash": "0b65802bf59c14c584252683fbbd3328d88bcb010a109f20905235d2b66cb0ce",
+      "userId": "usr_solange",
+      "expiresAt": 1799234519120
+    },
+    {
+      "tokenHash": "b8ef1734343b77ca79b60871bed5afe355393bfdec98c4d7f610b2a06d8f5aa6",
+      "userId": "usr_sec_muhoza",
+      "expiresAt": 1799234519267
+    }
+  ]
 }

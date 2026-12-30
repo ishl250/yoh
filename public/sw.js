@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dyeoths-pwa-v1';
+const CACHE_NAME = 'dyeoths-pwa-v2';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -63,10 +63,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // SPA navigation requests: network first, fallback to cached shell
+  // SPA navigation requests: always network-first so route refreshes pick up fresh deploys
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
@@ -100,7 +100,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets (JS, CSS, images, icons)
+  // Same-origin static assets: stale-while-revalidate for fast loads + clean updates
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
